@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suivi Bar Pro — Gestion Comptable, Stocks &amp; Serveuses</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Navigation principale">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">SB</div>
+        <div>
+          <div class="brand-title" id="sidebar-bar-name">Suivi Bar Pro</div>
+          <div class="brand-sub">Gestion &amp; Contrôle CMP</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="main-nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">◈</span><span>Tableau de bord</span>
+        </button>
+        <div class="nav-group-label">Flux Opérationnels</div>
+        <button class="nav-item" data-view="achats">
+          <span class="nav-icon">⬊</span><span>Achats (Casiers)</span>
+        </button>
+        <button class="nav-item" data-view="inventaire">
+          <span class="nav-icon">☰</span><span>Inventaire</span>
+        </button>
+        <button class="nav-item" data-view="ventes">
+          <span class="nav-icon">◈</span><span>Ventes (Inventaires)</span>
+          <span class="nav-pill hidden" id="badge-pending-ventes">1</span>
+        </button>
+        <div class="nav-group-label">Suivi Indépendant</div>
+        <button class="nav-item" data-view="serveuses">
+          <span class="nav-icon">☺</span><span>Suivi Serveuses</span>
+        </button>
+        <button class="nav-item" data-view="depenses">
+          <span class="nav-icon">⬈</span><span>Dépenses</span>
+        </button>
+        <div class="nav-group-label">Analyse &amp; Outils</div>
+        <button class="nav-item" data-view="rentabilite">
+          <span class="nav-icon">◩</span><span>Rentabilité (CMP)</span>
+        </button>
+        <button class="nav-item" data-view="rapports">
+          <span class="nav-icon">⎙</span><span>Rapports &amp; PDF</span>
+        </button>
+        <button class="nav-item" data-view="parametres">
+          <span class="nav-icon">⚙</span><span>Paramètres &amp; Excel</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="stock-alert-box" id="sidebar-stock-alert">
+          <span class="dot"></span>
+          <span id="sidebar-alert-text">Stocks vérifiés</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" id="page-title">Tableau de bord exécutif</h1>
+          <p class="page-subtitle" id="page-subtitle">Vue globale séparant les ventes calculées par inventaires du suivi individuel des serveuses</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline" id="btn-sync-import" title="Importer depuis le fichier Excel">Importer Excel</button>
+          <button class="btn btn-outline" id="btn-export-excel" title="Exporter toute la base vers Excel .xlsx">Exporter Excel</button>
+          <button class="btn btn-primary" id="btn-print-pdf" title="Imprimer ou enregistrer en PDF">Imprimer / PDF</button>
+        </div>
+      </header>
+
+      <main class="content" id="view-container">
+        <!-- VIEWS -->
+        <section class="view active" id="view-dashboard"></section>
+        <section class="view" id="view-achats"></section>
+        <section class="view" id="view-inventaire"></section>
+        <section class="view" id="view-ventes"></section>
+        <section class="view" id="view-serveuses"></section>
+        <section class="view" id="view-depenses"></section>
+        <section class="view" id="view-rentabilite"></section>
+        <section class="view" id="view-rapports"></section>
+        <section class="view" id="view-parametres"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Dialog (HTML5 native <dialog>) -->
+  <dialog id="app-dialog" class="modal-dialog" closedby="any">
+    <form method="dialog" class="modal-card" id="dialog-form">
+      <div class="modal-header">
+        <h2 id="dialog-title">Dialogue</h2>
+        <button type="button" class="btn-icon" id="dialog-close" aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body" id="dialog-body"></div>
+      <div class="modal-footer" id="dialog-footer"></div>
+    </form>
+  </dialog>
+
+  <input type="file" id="hidden-excel-input" accept=".xlsm,.xlsx" hidden />
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
